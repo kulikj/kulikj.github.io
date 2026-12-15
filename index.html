@@ -3,11 +3,28 @@
 	<head>
 		<title>Jacob Kulik</title>
 		<meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Jacob Kulik — market risk at Carbon Point. Background in data science, quantitative finance, and chess." />
+        <meta name="theme-color" content="#ffffff" />
+        <meta property="og:title" content="Jacob Kulik" />
+        <meta property="og:description" content="Market risk at Carbon Point. Data science, quantitative finance, and chess." />
+        <meta property="og:image" content="https://kulikj.github.io/pictures/HeadshotSquare.jpg" />
+        <meta property="og:type" content="website" />
 		<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.16/dist/tailwind.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 		<link rel="shortcut icon" type="image/x-icon" href="favicon.ico?">
+        <link href="/css/theme.css" rel="stylesheet">
+        <script>
+            if (localStorage.getItem('theme') === 'dark' ||
+                (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            function toggleTheme() {
+                const dark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', dark ? 'dark' : 'light');
+            }
+        </script>
         <style>
             body {
                 font-family: 'Inter', sans-serif;
@@ -30,10 +47,17 @@
                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 transform: translateX(100%);
                 opacity: 0;
+                visibility: hidden;
             }
             .mobile-menu.active {
                 transform: translateX(0);
                 opacity: 1;
+                visibility: visible;
+            }
+            a:focus-visible, button:focus-visible {
+                outline: 2px solid #4b5563;
+                outline-offset: 2px;
+                border-radius: 2px;
             }
             .mobile-menu-item {
                 transition: transform 0.2s ease, opacity 0.2s ease;
@@ -93,7 +117,7 @@
                             <a href="/" class="text-xl font-semibold text-gray-900">Jacob Kulik</a>
                         </div>
                         <!-- Desktop Navigation -->
-                        <div class="hidden md:flex items-center space-x-4">
+                        <div class="hidden md:flex items-center space-x-4 ml-auto">
                             <a href="/" class="nav-link text-gray-900 font-medium">Home</a>
                             <a href="/projects/" class="nav-link text-gray-600">Projects</a>
                             <a href="/chess/" class="nav-link text-gray-600">Chess</a>
@@ -101,8 +125,11 @@
                             <a target="_blank" href="JacobKulikResume.pdf" class="nav-link text-gray-600">Resume</a>
                         </div>
                         <!-- Mobile Menu Button -->
-                        <div class="md:hidden flex items-center">
-                            <button type="button" class="text-gray-600 hover:text-gray-900 focus:outline-none" onclick="toggleMobileMenu()">
+                        <div class="flex items-center">
+                            <button type="button" class="theme-toggle text-gray-600 hover:text-gray-900 text-lg ml-4 mr-5 md:mr-4" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                                <i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i>
+                            </button>
+                            <button type="button" class="md:hidden text-gray-600 hover:text-gray-900 focus:outline-none" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
                                 <div class="hamburger">
                                     <span class="hamburger-line"></span>
                                     <span class="hamburger-line"></span>
@@ -134,20 +161,20 @@
                 <!-- Hero Section -->
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
                     <div class="text-center">
-                        <img src="/pictures/HeadshotSquare.jpg" alt="Jacob Kulik Headshot" class="h-32 md:h-44 lg:h-56 rounded-full mx-auto mb-6">
+                        <img src="/pictures/HeadshotSquare.jpg" alt="Jacob Kulik" width="224" height="224" class="h-32 w-32 md:h-44 md:w-44 lg:h-56 lg:w-56 rounded-full mx-auto mb-6">
                         <h1 class="text-4xl md:text-5xl font-bold mb-4">Jacob Kulik</h1>
                         <p class="text-xl text-gray-600 mb-6">Market Risk at Carbon Point</p>
                         <div class="flex justify-center space-x-6 text-gray-500">
-                            <a target="_blank" href="https://github.com/kulikj" class="hover:text-gray-900 transition-colors">
+                            <a target="_blank" href="https://github.com/kulikj" aria-label="GitHub" class="hover:text-gray-900 transition-colors">
                                 <i class="fab fa-github text-2xl"></i>
                             </a>
-                            <a target="_blank" href="https://www.linkedin.com/in/jacob-kulik/" class="hover:text-gray-900 transition-colors">
+                            <a target="_blank" href="https://www.linkedin.com/in/jacob-kulik/" aria-label="LinkedIn" class="hover:text-gray-900 transition-colors">
                                 <i class="fa-brands fa-linkedin text-2xl"></i>
                             </a>
-                            <a target="_blank" href="JacobKulikResume.pdf" class="hover:text-gray-900 transition-colors">
+                            <a target="_blank" href="JacobKulikResume.pdf" aria-label="Resume (PDF)" class="hover:text-gray-900 transition-colors">
                                 <i class="fa-regular fa-file-lines text-2xl"></i>
                             </a>
-                            <a target="_blank" href="mailto:kulikjacob1@gmail.com" class="hover:text-gray-900 transition-colors">
+                            <a href="mailto:kulikjacob1@gmail.com" aria-label="Email" class="hover:text-gray-900 transition-colors">
                                 <i class="fa-solid fa-envelope text-2xl"></i>
                             </a>
                         </div>
@@ -416,15 +443,15 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div class="bg-white rounded-lg shadow-sm overflow-hidden">
-                            <img src="/pictures/disrupt.jpg" alt="Teaching a 'Python in Finance' Workshop" class="w-full h-48 object-cover">
+                            <img src="/pictures/disrupt.jpg" alt="Teaching a Python in Finance workshop to a room of students" width="1600" height="1066" loading="lazy" class="w-full h-48 object-cover object-top">
                             <p class="p-4 text-sm text-gray-600 italic">Teaching a "Python in Finance" Workshop</p>
                         </div>
                         <div class="bg-white rounded-lg shadow-sm overflow-hidden">
-                            <img src="/pictures/kasparov.jpg" alt="Meeting Former Chess World Champion Kasparov" class="w-full h-48 object-cover">
+                            <img src="/pictures/kasparov.jpg" alt="With former World Chess Champion Garry Kasparov" width="1000" height="750" loading="lazy" class="w-full h-48 object-cover" style="object-position: center 20%;">
                             <p class="p-4 text-sm text-gray-600 italic">Meeting Former Chess World Champion Kasparov</p>
                         </div>
                         <div class="bg-white rounded-lg shadow-sm overflow-hidden">
-                            <img src="/pictures/dmsb.jpg" alt="DMSB's 100th Anniversary Event" class="w-full h-48 object-cover object-top">
+                            <img src="/pictures/dmsb.jpg" alt="At the D'Amore-McKim School of Business 100th anniversary event" width="1000" height="667" loading="lazy" class="w-full h-48 object-cover object-top">
                             <p class="p-4 text-sm text-gray-600 italic">DMSB's 100th Anniversary Event</p>
                         </div>
                     </div>
@@ -449,7 +476,7 @@
         </div>
 
         <!-- Back to Top Button -->
-        <a href="#top" class="fixed bottom-4 right-4 bg-gray-800 text-white rounded-full p-3 transition duration-300 ease-in-out hover:bg-gray-700 opacity-0 pointer-events-none" id="backToTop">
+        <a href="#top" class="fixed bottom-4 right-4 bg-gray-800 text-white rounded-full p-3 transition duration-300 ease-in-out hover:bg-gray-700 opacity-0 pointer-events-none" id="backToTop" aria-label="Back to top">
             <i class="fa-solid fa-arrow-up"></i>
         </a>
 
@@ -459,6 +486,7 @@
                 const hamburger = document.querySelector('.hamburger');
                 mobileMenu.classList.toggle('active');
                 hamburger.classList.toggle('active');
+                hamburger.parentElement.setAttribute('aria-expanded', mobileMenu.classList.contains('active'));
             }
 
             // Back to top button functionality
