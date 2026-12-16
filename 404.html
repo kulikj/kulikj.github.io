@@ -1,0 +1,205 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Jacob Kulik</title>
+		<meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <meta name="theme-color" content="#ffffff" />
+		<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.16/dist/tailwind.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+		<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+        <link href="/css/theme.css" rel="stylesheet">
+        <script>
+            if (localStorage.getItem('theme') === 'dark' ||
+                (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            function toggleTheme() {
+                const dark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', dark ? 'dark' : 'light');
+            }
+        </script>
+        <style>
+            body {
+                font-family: 'Inter', sans-serif;
+                color: #1a1a1a;
+                padding-top: 4rem; /* Add padding to account for fixed header */
+            }
+            .nav-link {
+                transition: color 0.2s ease;
+            }
+            .nav-link:hover {
+                color: #1a1a1a;
+            }
+            .mobile-menu {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                transform: translateX(100%);
+                opacity: 0;
+                visibility: hidden;
+            }
+            .mobile-menu.active {
+                transform: translateX(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            a:focus-visible, button:focus-visible {
+                outline: 2px solid #4b5563;
+                outline-offset: 2px;
+                border-radius: 2px;
+            }
+            .mobile-menu-item {
+                transition: transform 0.2s ease, opacity 0.2s ease;
+                transform: translateX(20px);
+                opacity: 0;
+            }
+            .mobile-menu.active .mobile-menu-item {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            .mobile-menu.active .mobile-menu-item:nth-child(1) { transition-delay: 0.1s; }
+            .mobile-menu.active .mobile-menu-item:nth-child(2) { transition-delay: 0.2s; }
+            .mobile-menu.active .mobile-menu-item:nth-child(3) { transition-delay: 0.3s; }
+            .mobile-menu.active .mobile-menu-item:nth-child(4) { transition-delay: 0.4s; }
+            .mobile-menu.active .mobile-menu-item:nth-child(5) { transition-delay: 0.5s; }
+            .hamburger {
+                width: 24px;
+                height: 24px;
+                position: relative;
+                margin-right: 1rem;
+            }
+            .hamburger-line {
+                position: absolute;
+                width: 100%;
+                height: 2px;
+                background-color: currentColor;
+                transition: all 0.3s ease;
+            }
+            .hamburger-line:nth-child(1) {
+                top: 6px;
+            }
+            .hamburger-line:nth-child(2) {
+                top: 12px;
+            }
+            .hamburger-line:nth-child(3) {
+                top: 18px;
+            }
+            .hamburger.active .hamburger-line:nth-child(1) {
+                transform: translateY(6px) rotate(45deg);
+            }
+            .hamburger.active .hamburger-line:nth-child(2) {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            .hamburger.active .hamburger-line:nth-child(3) {
+                transform: translateY(-6px) rotate(-45deg);
+            }
+        </style>
+	</head>
+    <body class="bg-gray-50">
+        <div class="min-h-screen flex flex-col">
+            <!-- Top Navigation Bar -->
+            <nav class="bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between h-16">
+                        <div class="flex items-center ml-4">
+                            <a href="/" class="text-xl font-semibold text-gray-900">Jacob Kulik</a>
+                        </div>
+                        <!-- Desktop Navigation -->
+                        <div class="hidden md:flex items-center space-x-4 ml-auto">
+                            <a href="/" class="nav-link text-gray-600">Home</a>
+                            <a href="/projects/" class="nav-link text-gray-600">Projects</a>
+                            <a href="/chess/" class="nav-link text-gray-600">Chess</a>
+                            <a href="/dj/" class="nav-link text-gray-600">DJ</a>
+                            <a target="_blank" href="/JacobKulikResume.pdf" class="nav-link text-gray-600">Resume</a>
+                        </div>
+                        <!-- Mobile Menu Button -->
+                        <div class="flex items-center">
+                            <button type="button" class="theme-toggle text-gray-600 hover:text-gray-900 text-lg ml-4 mr-5 md:mr-4" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                                <i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i>
+                            </button>
+                            <button type="button" class="md:hidden text-gray-600 hover:text-gray-900 focus:outline-none" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">
+                                <div class="hamburger">
+                                    <span class="hamburger-line"></span>
+                                    <span class="hamburger-line"></span>
+                                    <span class="hamburger-line"></span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mobile Menu -->
+                <div class="mobile-menu md:hidden fixed top-16 right-0 w-48 bg-white shadow-lg rounded-bl-lg">
+                    <div class="flex flex-col">
+                        <div class="flex items-center p-4 border-b">
+                            <span class="text-lg font-semibold">Contents</span>
+                        </div>
+                        <div class="flex flex-col p-4 space-y-4">
+                            <a href="/" class="mobile-menu-item nav-link text-gray-600 text-lg">Home</a>
+                            <a href="/projects/" class="mobile-menu-item nav-link text-gray-600 text-lg">Projects</a>
+                            <a href="/chess/" class="mobile-menu-item nav-link text-gray-600 text-lg">Chess</a>
+                            <a href="/dj/" class="mobile-menu-item nav-link text-gray-600 text-lg">DJ</a>
+                            <a target="_blank" href="/JacobKulikResume.pdf" class="mobile-menu-item nav-link text-gray-600 text-lg">Resume</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="flex-grow">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+                    <h1 class="text-3xl md:text-4xl font-bold mb-4">Page not found</h1>
+                    <p class="text-xl text-gray-600 mb-8">This page doesn't exist or has moved.</p>
+                    <a href="/" class="text-blue-600 hover:text-blue-800 underline">Back to home</a>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="bg-white border-t">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                    <div class="flex flex-col md:flex-row justify-between items-center">
+                        <p class="hidden md:block text-gray-600">Jacob Kulik &copy; 2026</p>
+                        <div class="flex space-x-4">
+                            <a href="/" class="nav-link text-gray-600">Home</a>
+                            <a href="/projects/" class="nav-link text-gray-600">Projects</a>
+                            <a href="/chess/" class="nav-link text-gray-600">Chess</a>
+                            <a href="/dj/" class="nav-link text-gray-600">DJ</a>
+                            <a target="_blank" href="/JacobKulikResume.pdf" class="nav-link text-gray-600">Resume</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Back to Top Button -->
+        <a href="#top" class="fixed bottom-4 right-4 bg-gray-800 text-white rounded-full p-3 transition duration-300 ease-in-out hover:bg-gray-700 opacity-0 pointer-events-none" id="backToTop" aria-label="Back to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+
+        <script>
+            function toggleMobileMenu() {
+                const mobileMenu = document.querySelector('.mobile-menu');
+                const hamburger = document.querySelector('.hamburger');
+                mobileMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                hamburger.parentElement.setAttribute('aria-expanded', mobileMenu.classList.contains('active'));
+            }
+
+            // Back to top button functionality
+            const backToTopButton = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'pointer-events-none');
+                    backToTopButton.classList.add('opacity-100', 'pointer-events-auto');
+                } else {
+                    backToTopButton.classList.add('opacity-0', 'pointer-events-none');
+                    backToTopButton.classList.remove('opacity-100', 'pointer-events-auto');
+                }
+            });
+        </script>
+        <script src="/js/main.js"></script>
+        <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4787b565cb4746ebb494bd22a1fbecca"}'></script><!-- End Cloudflare Web Analytics -->
+    </body>
+</html>
